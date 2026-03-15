@@ -101,3 +101,24 @@ curl -X DELETE http://localhost:8000/links/ya \
 - кэшируется результат редиректа по short_code
 - кэшируется ответ GET /links/{short_code}/stats
 - при обновлении или удалении ссылки соответствующие записи в кэше очищаются.
+
+ТЕСТЫ
+Установка зависимостей из корня проекта:
+```bash
+pip install -r requirements.txt
+```
+Запуск тестов:
+```bash
+pytest tests -v
+```
+Покрытие кода (отчёт в терминале и HTML в htmlcov/):
+```bash
+coverage run -m pytest tests
+coverage report
+coverage html
+```
+Нагрузочное тестирование (сервис должен быть запущен на http://localhost:8000):
+```bash
+locust -f locustfile.py --host=http://localhost:8000
+```
+В браузере открыть http://localhost:8080, задать число пользователей и RPS, запустить сценарий.
